@@ -72,6 +72,18 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Links inside running text are underlined: against the surrounding text the
+ * link color alone is below the 3:1 that WCAG 1.4.1 asks for. */
+main p a:not(.btn) {
+  text-decoration: underline;
+}
+
+/* Quarto (>= 1.11) shows its skip link on keyboard focus in the theme's own
+ * link color, which is too pale on white. Its rule has an id selector. */
+#quarto-skip-link:focus {
+  color: var(--site-link-color) !important;
+}
+
 /* Improve spacing for mobile */
 @media (max-width: 768px) {
   .g-col-md-4, .g-col-md-6 {
