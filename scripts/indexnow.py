@@ -42,7 +42,8 @@ SKIP_DIRS = {"site_libs", "_common", "bib"}
 SKIP_FILES = {"404.html"}
 # Quarto's built-in listing templates embed each source file's mtime, which
 # a CI checkout resets on every run; it only feeds client-side sorting.
-VOLATILE = re.compile(rb' data-listing-file-modified-sort="\d+"')
+# version_assets.py's ?v= changes on every page when a stylesheet does.
+VOLATILE = re.compile(rb' data-listing-file-modified-sort="\d+"|\?v=[0-9a-f]{8}(?=")')
 
 
 def site_url():
